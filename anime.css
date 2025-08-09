@@ -1,0 +1,175 @@
+body {
+  margin: 0;
+  height: 100px;
+  background-color: #4dc7ec;
+  display: flex;
+  align-items:flex-start;
+  justify-content:flex-start;
+  
+}
+
+/* Robot wrapper that slides across the screen */
+.robot-wrapper {
+  position: absolute;
+  bottom: 0;
+  animation: moveRight 10s linear infinite; /* ⬅️ The movement */
+}
+
+/* Robot bounce + MJ hand/leg dance */
+.mjDanceWrapper {
+  animation: bounce 1s ease-in-out infinite;
+  transform-origin: bottom center;
+  display: inline-block;
+  position: relative;
+}
+
+/* Move left to right across screen */
+@keyframes moveRight {
+  0% {
+    left: -200px;
+  }
+  100% {
+    left: 100vw;
+  }
+}
+
+/* Face and features */
+#face {
+  position: relative;
+  height: 200px;
+  width: 200px;
+  background-color: yellow;
+  border-radius: 50%;
+  box-shadow: 10px 0px 35px red;
+  margin-bottom: 40px;
+}
+#cap {
+  position: absolute;
+  top: -60px;
+  left: 30px;
+  width: 140px;
+  height: 80px;
+  background: linear-gradient(135deg, #9fe94a 0%, #b127a5 100%);
+  border-radius: 70% 70% 0 0 / 100% 100% 0 0;
+  border-bottom: 5px solid #17222e;
+}
+#eyes {
+  display: flex;
+  justify-content: space-around;
+  margin-top: 60px;
+}
+#eye1, #eye2 {
+  background-color: black;
+  height: 35px;
+  width: 35px;
+  border-radius: 50%;
+  margin-top: 50PX;
+}
+#iris1, #iris2 {
+  background-color: blue;
+  height: 20px;
+  width: 15px;
+  border-radius: 50%;
+  margin: 12px 0 0 10px;
+}
+#mouth {
+  height: 30px;
+  width: 80px;
+  background-color: green;
+  border-radius: 0 0 50% 50%;
+  margin: 10px auto 0;
+}
+#tongue {
+  height: 50px;
+  width: 50px;
+  background-color: red;
+  border-radius: 0 0 50% 50%;
+  margin: 40px auto 0;
+  animation: tongueDrop 1s infinite 3s;
+}
+
+/* Body */
+#body {
+  height: 250px;
+  width: 170px;
+  background-color: gold;
+  border-radius: 50%;
+  margin: -30px auto 0;
+  position: relative;
+  margin-bottom: 200px;
+}
+
+/* Hands */
+#hand {
+  position: absolute;
+  top: 10px;
+  left: 0;
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  padding: 0 10px;
+}
+#hand1, #hand2 {
+  height: 130px;
+  width: 30px;
+  background-color: greenyellow;
+  border-radius: 20%;
+  transform-origin: top center;
+}
+#hand1 {
+  animation: handDanceLeft 1.2s ease-in-out infinite;
+}
+#hand2 {
+  animation: handDanceRight 1.2s ease-in-out infinite;
+}
+
+/* Legs */
+#leg {
+  position: absolute;
+  bottom: -180px;
+  left: 0;
+  width: 100%;
+  display: flex;
+  justify-content: space-around;
+  margin-bottom: 20px;
+  
+}
+#leg1, #leg2 {
+  height: 180px;
+  width: 20px;
+  background-color: greenyellow;
+  border-radius: 20%;
+  transform-origin: top center;
+}
+#leg1 {
+  animation: legDanceLeft 1.5s ease-in-out infinite;
+}
+#leg2 {
+  animation: legDanceRight 1.5s ease-in-out infinite;
+}
+
+/* Animations */
+@keyframes handDanceLeft {
+  0%, 100% { transform: rotate(-20deg); }
+  50% { transform: rotate(-60deg); }
+}
+@keyframes handDanceRight {
+  0%, 100% { transform: rotate(20deg); }
+  50% { transform: rotate(60deg); }
+}
+@keyframes legDanceLeft {
+  0%, 100% { transform: rotate(0deg); }
+  50% { transform: rotate(-30deg) translateY(-10px); }
+}
+@keyframes legDanceRight {
+  0%, 100% { transform: rotate(0deg); }
+  50% { transform: rotate(30deg) translateY(-10px); }
+}
+@keyframes bounce {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-15px); }
+}
+@keyframes tongueDrop {
+  0%, 100% { height: 5px; }
+  50% { height: 50px; }
+}
